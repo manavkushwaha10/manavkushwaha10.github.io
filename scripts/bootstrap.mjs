@@ -16,11 +16,11 @@ const pins = {
   forms: '82d50d7d42bc7a8388b11df7b9d68205552170a9',
   popover: '23b37d0dcc48264bb6ff26dbb314039ee7de53ed',
   select: 'f489b2fafd17ff6b71504269f7ecd2688bfdc3c3',
-  navigation: '9731572ccd6e70ef78438c37a98a4860142c8a4a',
-  disclosure: '13453a9a9fd3c692008b848b1299ceae63598d40',
-  choice: 'd4cb250b068944b9ecb012a9945271de867c9161',
-  slider: 'fb765383f145c79fa262c070aa904e0266f7dfc1',
-  vue: 'c50ce54e709184ed13df3602e96b78eaf0f886e7',
+  navigation: '28a1b66e53ec8350f279fcc9745839069e03c77e',
+  disclosure: '51cf43db4f6a1c4070ce7af7906a314aa2b047e3',
+  choice: 'aeb1d1305e7f487e90644275adf043e9f9ed903d',
+  slider: '7e1021c4a59fbf4e0fefef2e0780836674446ce0',
+  vue: 'e98c1eea28d71fbefa5605fc3d776da419aa3dfd',
 }
 const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm'
 const run = (command, args, cwd) => execFileSync(command, args, { cwd, stdio: 'inherit', env: { ...process.env, CI: 'true' } })
@@ -56,7 +56,7 @@ try {
   const select = checkout('select')
   install(select, ['core', 'tokens']); pack(select, 'select')
   const navigation = checkout('navigation')
-  install(navigation, ['core', 'tokens', 'styles']); pack(navigation, 'navigation')
+  install(navigation, ['core', 'tokens', 'styles', 'popover']); pack(navigation, 'navigation')
   const disclosure = checkout('disclosure')
   install(disclosure, ['core', 'tokens', 'styles']); pack(disclosure, 'disclosure')
   const choice = checkout('choice')
