@@ -1,9 +1,11 @@
 # PasswordInput
 
+Компонент экспортируется из `@palmui/vue-forms`; общие алгоритмы и CSS — из `@palmui/forms`. Подключите `@palmui/tokens/palm.css`, `@palmui/styles/index.css` и `@palmui/forms/styles.css`.
+
 ```vue
 <script setup lang="ts">
 import { shallowRef } from 'vue'
-import { PasswordInput } from '@/components/ui'
+import { PasswordInput } from '@palmui/vue-forms'
 const password = shallowRef('')
 const visible = shallowRef(false)
 </script>

@@ -9,3 +9,5 @@ Checkbox, Radio and Switch now come from `@palmui/vue-primitives`, with `@palmui
 No new props are required. Existing uncontrolled/default-model behavior is retained. Native input/change notifications still describe an editing interaction; code that needs to inspect the parent's settled decision should await Vue's `nextTick()`.
 
 Browser regression cases live in `e2e/control-ownership.spec.ts`: rejected edits, parent transformations, derived validity in both modes, changed external owners, canceled resets and reset rejection.
+
+The compound fields now use the independent Forms package for numeric, email, phone and OTP algorithms and password assessment scheduling. The Vue adapter retains controlled-model reconciliation and native form ownership.

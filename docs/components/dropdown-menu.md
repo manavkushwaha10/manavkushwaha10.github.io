@@ -35,3 +35,19 @@ const groups: DropdownMenuGroup[] = [
 Меню раскрывается со стороны кнопки или точки вызова и быстрее закрывается. Во время закрытия фокус сразу возвращается к доступным элементам страницы. Настройка `prefers-reduced-motion` отключает переход.
 
 Подключите `dist/palm.css`, `styles/components.css` и `styles/dropdown-menu.css` из репозитория токенов. В демо оба способа открытия доступны в разделе `#dropdown-menu`.
+
+## Vanilla JS
+
+```ts
+import { mountDropdownMenu } from '@palmui/popover'
+const host = document.querySelector<HTMLElement>('#menu-host')!
+const trigger = document.querySelector<HTMLElement>('#actions')!
+const menu = mountDropdownMenu(host, {
+  groups: [{ id: 'actions', items: [{ id: 'edit', label: 'Изменить' }] }],
+  onSelect: item => console.log(item.id),
+})
+menu.bindTrigger(trigger)
+// menu.destroy() restores the trigger attributes and removes the owned panel.
+```
+
+Для контекстного меню передайте `{ contextOnly: true }` в `bindTrigger`. CSS: `@palmui/popover/dropdown-menu.css`.

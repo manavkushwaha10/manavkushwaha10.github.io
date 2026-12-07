@@ -13,14 +13,14 @@ const pins = {
   styles: '98e1457aa50010d5544a4cac20fec6f3037b1bb2',
   core: '0b5cd3c0a6394499a715700f7dd76bf912f3b159',
   modal: '4e15ca4c097d232856378178185569b01178b366',
-  forms: 'dcec5fb8995853f0a94271e31d5870128dc069fb',
-  popover: 'edc4caaccfd750bbefdf30e3f524235dd5b8f8d4',
-  select: 'd1e07d7cb0a5d8f5833c01bc9db79b76158e3d2f',
+  forms: '82d50d7d42bc7a8388b11df7b9d68205552170a9',
+  popover: '23b37d0dcc48264bb6ff26dbb314039ee7de53ed',
+  select: 'f489b2fafd17ff6b71504269f7ecd2688bfdc3c3',
   navigation: '9731572ccd6e70ef78438c37a98a4860142c8a4a',
   disclosure: '13453a9a9fd3c692008b848b1299ceae63598d40',
   choice: 'd4cb250b068944b9ecb012a9945271de867c9161',
   slider: 'fb765383f145c79fa262c070aa904e0266f7dfc1',
-  vue: '658f51bdf926921c8b8b0da36e4fe22849fa26c7',
+  vue: 'c50ce54e709184ed13df3602e96b78eaf0f886e7',
 }
 const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm'
 const run = (command, args, cwd) => execFileSync(command, args, { cwd, stdio: 'inherit', env: { ...process.env, CI: 'true' } })

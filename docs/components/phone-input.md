@@ -1,11 +1,13 @@
 # PhoneInput
 
+Компонент экспортируется из `@palmui/vue-forms`; общие алгоритмы и CSS — из `@palmui/forms`. Подключите `@palmui/tokens/palm.css`, `@palmui/styles/index.css` и `@palmui/forms/styles.css`.
+
 `PhoneInput` uses Composition API and TypeScript. Country metadata and formatting come from [libphonenumber-js](https://github.com/catamphetamine/libphonenumber-js); flags are local SVG assets from [flag-icons](https://github.com/lipis/flag-icons), with no CDN requests.
 
 ```vue
 <script setup lang="ts">
 import { shallowRef } from 'vue'
-import { PhoneInput, type PhoneCountry } from './components/ui'
+import { PhoneInput, type PhoneCountry } from '@palmui/vue-forms'
 const phone = shallowRef('')
 const country = shallowRef<PhoneCountry>('ES')
 </script>

@@ -1,5 +1,7 @@
 # OtpInput
 
+Компонент экспортируется из `@palmui/vue-forms`; общие алгоритмы и CSS — из `@palmui/forms`. Подключите `@palmui/tokens/palm.css`, `@palmui/styles/index.css` и `@palmui/forms/styles.css`.
+
 Animated OTP/PIN control, implemented in Vue Composition API and strict TypeScript. One string `v-model` holds the code. Interaction and native form lifecycle live in `otp-input/useOtpInput.ts`; the component renders accessible native fields and animated glyphs. Canonical presentation is in `design-tokens/styles/otp-input.css` (or `styles/otp-input.css` from the token repository).
 
 ```vue

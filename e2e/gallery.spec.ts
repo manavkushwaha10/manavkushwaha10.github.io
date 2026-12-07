@@ -190,3 +190,14 @@ test('navigation, disclosure, choice and slider playgrounds import public adapte
     if (family !== 'forms') await expect(page.locator('.playground-code')).toContainText('@palmui/' + family + '/styles.css')
   }
 })
+
+
+test('compound field playgrounds import the independent forms adapter', async ({ page }) => {
+ for (const id of ['email-input','phone-input','otp-input','password-input']) {
+  await page.goto('/#' + id)
+  await expect(page.locator('.sidebar-link[aria-current="location"]')).toHaveAttribute('href', '#' + id)
+  await expect(page.locator('.preview-example input').first()).toBeAttached()
+  await page.getByRole('tab', {name:'Код',exact:true}).click()
+  await expect(page.locator('.playground-code')).toContainText('@palmui/vue-forms')
+ }
+})

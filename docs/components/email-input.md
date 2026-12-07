@@ -1,11 +1,13 @@
 # EmailInput
 
+Компонент экспортируется из `@palmui/vue-forms`; общие алгоритмы и CSS — из `@palmui/forms`. Подключите `@palmui/tokens/palm.css`, `@palmui/styles/index.css` и `@palmui/forms/styles.css`.
+
 Composition API + TypeScript. One `v-model<string>` holds the complete address in all modes.
 
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
-import { EmailInput } from './components/ui'
+import { EmailInput } from '@palmui/vue-forms'
 const email = ref('alex@gmail.com')
 const domains = ['gmail.com', 'outlook.com', 'proton.me'] as const
 </script>
