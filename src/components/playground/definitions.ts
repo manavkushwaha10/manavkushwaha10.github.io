@@ -1,3 +1,4 @@
+import { supportsNative } from './nativeSupport'
 import type { PlaygroundDefinition, PlaygroundValues, PropControl, PropGroup } from './types'
 import { videoPlaylistDocs, videoPlaylistItems, videoPlaylistTitle } from './videoPlaylistExample'
 import { imageColorRevealDocs } from './imageColorRevealExample'
@@ -41,7 +42,7 @@ const lengthControls = (counter: 'off' | 'progress'): PropControl[] => [
   select('counter', counter, ['off', 'progress', 'text'], 'behavior'),
 ]
 
-export function definitionFor(id: string): PlaygroundDefinition {
+function baseDefinition(id: string): PlaygroundDefinition {
   const base = { id, note: 'Меняйте параметры справа и попробуйте компонент.', docs: 'Состояние примера хранится в песочнице. Скопированный Vue-код использует компоненты Palm UI, Composition API и TypeScript.' }
   if (id === 'link') return {
     ...base, component: 'Link', family: 'link', note: '',
@@ -629,6 +630,12 @@ export function definitionFor(id: string): PlaygroundDefinition {
   if (id === 'tabs') return { ...base, component: 'Tabs', family: 'misc', docs: 'Четыре варианта: underline, pill, segmented и segmented-flush без внешней рамки и внутреннего зазора. Один индикатор плавно меняет положение и ширину. Стрелки, Home и End переключают вкладки с пропуском недоступных.', controls: [valueText('overview'), text('label', 'Вкладки проекта'), text('first', 'Обзор', 'content', false), text('second', 'Настройки', 'content', false), text('third', 'История', 'content', false), text('text', 'Всё важное о вашем проекте.', 'content', false), select('variant', 'underline', ['underline', 'pill', 'segmented', 'segmented-flush']), size(), toggle('fullWidth', false, 'appearance'), toggle('animateContent', true, 'behavior'), toggle('disableLast', false, 'state')] }
   if (id === 'top-menu') return { ...base, component: 'NavMenu', family: 'navigation', docs: 'Навигация с общей или отдельными панелями, мегаменю, группами и внешними ссылками. На узком контейнере — мобильное меню с раскрывающимися разделами. Содержимое расширяется типизированными слотами.', note: 'Откройте раздел мышью или стрелкой вниз. Escape закрывает панель и возвращает фокус.', controls: [text('brand','palm.','content',false),text('action','Начать','content',false),text('label','Основная навигация'),valueText('inputs'),text('currentPath',''),select('indicator','pill',['pill','underline','underline-reveal','none']),{...select('underlineOrigin','center',['left','center','right']),visibleWhen:{key:'indicator',value:'underline-reveal'}},select('size','md',['sm','md']),select('align','start',['start','center','end']),{...select('layout','featured',['list','grid','featured'],'content',false),help:'Оформление панели «Продукт».'},select('listStyle','icons',['plain','icons','cards','bulleted','numbered'],'content',false),toggle('viewport',true,'appearance'),toggle('showActions',true,'content'),toggle('defaultMobileOpen',false,'state'),toggle('modal',true,'behavior'),number('mobileBreakpoint',600),number('delayDuration',150),number('skipDelayDuration',300)] }
   return { ...base, component: id === 'colors' ? 'Color tokens' : 'Typography', family: 'foundation', note: id === 'colors' ? 'Нажмите на цвет, чтобы скопировать CSS-переменную.' : 'Шкала типографики и токены текста Palm UI.', controls: [] }
+}
+
+export function definitionFor(id: string): PlaygroundDefinition {
+  const definition = baseDefinition(id)
+  if (!supportsNative(id)) return definition
+  return { ...definition, controls: [{ ...select('renderer', 'vue', [], 'behavior', false), label: 'Реализация', options: [{value:'vue',label:'Vue'},{value:'vanilla',label:'Vanilla JS'}] }, ...definition.controls] }
 }
 
 export function defaultsFor(definition: PlaygroundDefinition): PlaygroundValues {

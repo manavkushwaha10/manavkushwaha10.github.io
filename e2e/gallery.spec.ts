@@ -201,3 +201,32 @@ test('compound field playgrounds import the independent forms adapter', async ({
   await expect(page.locator('.playground-code')).toContainText('@palmui/vue-forms')
  }
 })
+
+test('native families mount without Vue component instances and generate runnable native code', async ({page}) => {
+  for (const [id,family,api] of [
+    ['tabs','navigation','mountTabs'],['pagination','navigation','mountPagination'],['tree-view','navigation','mountTreeView'],['top-menu','navigation','mountNavMenu'],
+    ['collapsible','disclosure','mountCollapsible'],['accordion','disclosure','mountAccordion'],
+    ['choice-chips','choice','mountChoiceChips'],['category-scroller','choice','mountCategoryScroller'],['rating-picker','choice','mountRatingPicker'],['tone-picker','choice','mountRadioChoices'],
+    ['slider','slider','mountTrackSlider'],
+  ]) {
+    await page.goto('/?renderer=vanilla#'+id)
+    const preview=page.locator('.preview-example [data-renderer="vanilla"]')
+    await expect(preview).toBeAttached()
+    await expect(preview.locator('button,input,[role="treeitem"]').first()).toBeAttached()
+    await page.getByRole('tab',{name:'Код',exact:true}).click()
+    await expect(page.locator('.playground-code')).toContainText('@palmui/'+family)
+    await expect(page.locator('.playground-code')).toContainText(api)
+    await expect(page.locator('.playground-code')).not.toContainText('@palmui/vue-')
+  }
+})
+test('native disclosure and choice playgrounds respond to keyboard and pointer',async({page})=>{
+  await page.goto('/?renderer=vanilla#collapsible')
+  const preview=page.locator('.preview-example [data-renderer="vanilla"]')
+  const trigger=preview.getByRole('button').first()
+  await expect(trigger).toHaveAttribute('aria-expanded','false')
+  await trigger.click();await expect(trigger).toHaveAttribute('aria-expanded','true')
+  await page.goto('/?renderer=vanilla#choice-chips')
+  const spring=preview.getByRole('button',{name:'Spring'})
+  await expect(spring).toHaveAttribute('aria-pressed','false')
+  await spring.click();await expect(spring).toHaveAttribute('aria-pressed','true')
+})

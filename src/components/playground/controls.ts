@@ -1,3 +1,4 @@
+import { supportsNative, nativeControlAvailable } from './nativeSupport'
 import { DEFAULT_TONE_OPTIONS, type TonePickerOption } from '../ui/tone-picker/types'
 import { textLimit } from '../ui/input/length'
 import type { FieldCounterMode } from '../ui'
@@ -30,6 +31,7 @@ export function visibleControls(definition: PlaygroundDefinition, values: Playgr
   const { id } = definition
   return definition.controls.filter(field => {
     const key = field.key
+    if (values.renderer === 'vanilla' && supportsNative(id) && !nativeControlAvailable(id, key)) return false
     if (id === 'slider') {
       if (values.variant === 'elastic' && ['range', 'endValue', 'minStepsBetweenThumbs', 'orientation', 'inverted', 'size',
         'tone', 'showValue', 'showValueLabel', 'marks', 'showMarkLabels'].includes(key)) return false

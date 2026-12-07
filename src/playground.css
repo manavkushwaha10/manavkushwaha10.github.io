@@ -328,3 +328,6 @@
   .staff-table-preview__actions { gap: var(--palm-space-2); }
   .staff-table-preview__actions .palm-ui-button--icon { --palm-icon-button-size: var(--palm-control-height-md); }
 }
+
+.native-component-preview { width: 100%; min-width: 0; }
+.native-component-preview .palm-ui-tabs__indicator[hidden] { display: none; }

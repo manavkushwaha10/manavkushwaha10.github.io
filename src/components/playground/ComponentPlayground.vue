@@ -7,6 +7,7 @@ import { definitionFor } from './definitions'
 import { usePlayground } from './usePlayground'
 import { previewFor, type PreviewBindings } from './previews'
 import { visibleControls, previewAxes } from './controls'
+import { supportsNative } from './nativeSupport'
 import Select from '../ui/select/Select.vue'
 import Tabs from '../ui/Tabs.vue'
 import Breadcrumb from '../ui/breadcrumb/Breadcrumb.vue'
@@ -19,6 +20,7 @@ import type { SelectModelValue } from '../ui'
 import { inspectorSelectProps } from './inspectorSelectProps'
 import type { PreviewEnvironment } from './types'
 import PropControls from './PropControls.vue'
+const NativeComponentPreview = defineAsyncComponent(() => import('./NativeComponentPreview.vue'))
 const PlaygroundSource = defineAsyncComponent(() => import('./PlaygroundSource.vue'))
 const props = defineProps<{ item: CatalogItem; previous?: CatalogItem; next?: CatalogItem }>()
 defineSlots<{ 'sidebar-toggle'?: () => unknown }>()
@@ -77,7 +79,8 @@ const uid = useId()
       </header>
       <div class="preview-scroll"><div class="playground-viewport" :data-viewport="environment.viewport" :data-palm-density="environment.density" :data-palm-radius="environment.radius">
         <div class="preview-stage" role="region" :aria-label="t('Предпросмотр компонента')" :class="{ 'preview-stage--foundation': definition.family === 'foundation' }"><div class="preview-example" :class="{ 'preview-example--card': environment.surface === 'card', 'preview-example--wide': ['top-menu', 'colors', 'typography'].includes(item.id) }">
-          <component :is="preview.component" :key="revision" v-bind="previewBindings" />
+          <NativeComponentPreview v-if="supportsNative(item.id) && values.renderer === 'vanilla'" :key="revision" :id="item.id" :values="values" />
+          <component v-else :is="preview.component" :key="revision" v-bind="previewBindings" />
         </div></div><p v-if="definition.note" class="preview-note">{{ t(definition.note) }}</p>
       </div></div>
       <footer class="preview-footer"><a v-if="previous" :href="`#${previous.id}`" @click.prevent="emit('navigate', previous.id)"><IconChevronLeft :size="16" aria-hidden="true" />{{ previous.title }}</a><span v-else></span><a v-if="next" :href="`#${next.id}`" @click.prevent="emit('navigate', next.id)">{{ next.title }}<IconChevronRight :size="16" aria-hidden="true" /></a></footer>
