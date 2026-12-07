@@ -1,14 +1,178 @@
-<!doctype html>
-<html lang="ru" data-palm-theme="midnight">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Живая галерея Vue-компонентов Palm UI в теме Midnight: кнопки, формы, вкладки, диалоги и токены." />
-    <link rel="icon" href="data:," />
-    <title>Palm UI</title>
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PCL-Harmony - Harmony Plugin Loader for PCL2 (Plain Craft Launcher 2)</title>
+<meta name="description" content="PCL-Harmony adds Harmony plugin loading to Plain Craft Launcher 2 (PCL2). Download the plugin loader for Windows and run your favourite launcher plugins without editing any files.">
+<meta name="keywords" content="PCL-Harmony, PCL2 plugin loader, Harmony patch, Plain Craft Launcher 2 plugins, Minecraft launcher plugins, WPF launcher mod, runtime patching, C#, .NET Framework, appdomain manager">
+<meta name="author" content="PCL-Harmony">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#6c5ce7">
+<link rel="canonical" href="https://github.com/manavkushwaha10/PCL-Harmony">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PCL-Harmony - Harmony Plugin Loader for PCL2">
+<meta property="og:description" content="Give Plain Craft Launcher 2 the ability to load Harmony plugins. Simple download for Windows users.">
+<meta property="og:url" content="https://github.com/manavkushwaha10/PCL-Harmony">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PCL-Harmony - Harmony Plugin Loader for PCL2">
+<meta name="twitter:description" content="Give Plain Craft Launcher 2 the ability to load Harmony plugins. Simple download for Windows users.">
+<style>
+  @media (max-width: 640px) {
+    .hero-title { font-size: 30px !important; }
+    .section-card { padding: 22px !important; }
+    .page-wrap { padding: 18px !important; }
+  }
+  a.primary-btn:hover { opacity: 0.9; }
+</style>
+</head>
+<body style="margin:0; padding:0; background:#f4f7fb; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#22303f; line-height:1.7; -webkit-font-smoothing:antialiased;">
+
+<div class="page-wrap" style="max-width:900px; margin:0 auto; padding:32px 20px 60px 20px;">
+
+  <header style="background:#ffffff; border-radius:18px; box-shadow:0 10px 30px rgba(34,48,63,0.08); padding:44px 32px; text-align:center; border:1px solid #e6ecf5;">
+
+    <h1 class="hero-title" style="font-size:38px; line-height:1.25; margin:0 0 14px 0; font-weight:800; letter-spacing:-0.5px; color:#182534;">⚙️ PCL-Harmony - Add Plugins To Your Launcher</h1>
+
+    <p style="font-size:19px; margin:0 0 10px 0; color:#4a5c70; font-weight:500;">Harmony plugin loading for Plain Craft Launcher 2</p>
+
+    <p style="font-size:16px; margin:0 auto 26px auto; max-width:640px; color:#5d6f84;">
+      PCL-Harmony lets your launcher accept plugins, so you can add new features without changing the launcher itself. No coding knowledge is required to get started.
+    </p>
+
+    <a class="primary-btn" href="https://github.com/manavkushwaha10/PCL-Harmony" style="display:inline-block; background:linear-gradient(135deg, #ff7a59 0%, #7b5cff 100%); color:#ffffff; text-decoration:none; font-size:18px; font-weight:700; padding:16px 40px; border-radius:12px; box-shadow:0 8px 20px rgba(123,92,255,0.35);">
+      ⬇️ Download PCL-Harmony
+    </a>
+
+    <p style="margin:16px 0 0 0; font-size:13px; color:#8296ab;">Visit this link to download the application.</p>
+  </header>
+
+  <main>
+
+    <section class="section-card" style="background:#ffffff; border-radius:16px; box-shadow:0 6px 18px rgba(34,48,63,0.06); padding:30px 32px; margin-top:24px; border:1px solid #e6ecf5;">
+      <h2 style="font-size:24px; margin:0 0 14px 0; font-weight:700; color:#182534;">🧩 What Is PCL-Harmony?</h2>
+      <p style="margin:0 0 14px 0; font-size:16px; color:#44566b;">
+        Plain Craft Launcher 2 (often called PCL2) is a popular Minecraft launcher for Windows. By itself, it does not look for extra plugins. PCL-Harmony is a small companion that changes that: it teaches the launcher how to find, load and run plugins while the launcher is already open.
+      </p>
+      <p style="margin:0 0 14px 0; font-size:16px; color:#44566b;">
+        The project relies on Harmony, a well-known patching library for .NET applications. In plain language, Harmony lets a plugin gently adjust how a running program behaves, without anyone rewriting the original program files. That means your launcher stays exactly as it was shipped — the extra behaviour lives in the plugin, not in the launcher.
+      </p>
+      <p style="margin:0; font-size:16px; color:#44566b;">
+        For you, the practical result is simple. If you have ever wanted a small tweak, an extra button, or a new tool inside your launcher, PCL-Harmony provides the door that makes it possible.
+      </p>
+    </section>
+
+    <section class="section-card" style="background:#ffffff; border-radius:16px; box-shadow:0 6px 18px rgba(34,48,63,0.06); padding:30px 32px; margin-top:24px; border:1px solid #e6ecf5;">
+      <h2 style="font-size:24px; margin:0 0 14px 0; font-weight:700; color:#182534;">✨ What You Get</h2>
+      <ul style="margin:0; padding-left:22px; font-size:16px; color:#44566b;">
+        <li style="margin-bottom:10px;"><strong>Plugin loading built in</strong> — the launcher gains the ability to pick up plugins you add.</li>
+        <li style="margin-bottom:10px;"><strong>Nothing to rewrite</strong> — plugins adjust behaviour while the launcher is running, so original files are left alone.</li>
+        <li style="margin-bottom:10px;"><strong>Made for Windows</strong> — built for the same Windows environment that PCL2 runs in, including modern 64-bit versions.</li>
+        <li style="margin-bottom:10px;"><strong>Familiar desktop app behaviour</strong> — it is a desktop application with a normal window, just like the launcher itself.</li>
+        <li style="margin-bottom:10px;"><strong>Simple folder layout</strong> — plugins live in their own location, so adding or removing one is a matter of adding or removing a file.</li>
+        <li style="margin-bottom:0;"><strong>Open and inspectable</strong> — the full project lives on GitHub, so anyone can read what it does.</li>
+      </ul>
+    </section>
+
+    <section class="section-card" style="background:#ffffff; border-radius:16px; box-shadow:0 6px 18px rgba(34,48,63,0.06); padding:30px 32px; margin-top:24px; border:1px solid #e6ecf5;">
+      <h2 style="font-size:24px; margin:0 0 14px 0; font-weight:700; color:#182534;">🖥️ Before You Begin</h2>
+      <p style="margin:0 0 14px 0; font-size:16px; color:#44566b;">
+        You do not need to install extra tools, but it helps to know what your computer should have ready. These are the typical requirements for running PCL-Harmony on Windows:
+      </p>
+      <ul style="margin:0; padding-left:22px; font-size:16px; color:#44566b;">
+        <li style="margin-bottom:10px;"><strong>Operating system:</strong> Windows 10 or Windows 11 (64-bit recommended).</li>
+        <li style="margin-bottom:10px;"><strong>Runtime:</strong> Microsoft .NET Framework 4.8 — this is already included with up-to-date Windows, so most people need to do nothing.</li>
+        <li style="margin-bottom:10px;"><strong>Launcher:</strong> Plain Craft Launcher 2 installed on the same computer.</li>
+        <li style="margin-bottom:10px;"><strong>Space:</strong> a few megabytes for the application and any plugins you choose to add.</li>
+        <li style="margin-bottom:0;"><strong>Permissions:</strong> the ability to save files to your usual Downloads folder.</li>
+      </ul>
+    </section>
+
+    <section class="section-card" style="background:#ffffff; border-radius:16px; box-shadow:0 6px 18px rgba(34,48,63,0.06); padding:30px 32px; margin-top:24px; border:1px solid #e6ecf5; border-left:5px solid #7b5cff;">
+      <h2 style="font-size:24px; margin:0 0 14px 0; font-weight:700; color:#182534;">⬇️ Download and Setup</h2>
+      <p style="margin:0 0 18px 0; font-size:16px; color:#44566b;">
+        Visit this link to download the application.
+      </p>
+      <p style="margin:0 0 22px 0;">
+        <a class="primary-btn" href="https://github.com/manavkushwaha10/PCL-Harmony" style="display:inline-block; background:linear-gradient(135deg, #00b894 0%, #0984e3 100%); color:#ffffff; text-decoration:none; font-size:17px; font-weight:700; padding:15px 34px; border-radius:12px; box-shadow:0 8px 20px rgba(9,132,227,0.30);">
+          Get PCL-Harmony from GitHub
+        </a>
+      </p>
+      <p style="margin:0 0 14px 0; font-size:16px; color:#44566b;">
+        The link above takes you to the project page, which is where the download lives. Open it in your normal web browser, then save the application to a folder you will remember — your Downloads folder is a perfectly fine choice.
+      </p>
+      <p style="margin:0; font-size:16px; color:#44566b;">
+        Windows may show a blue or yellow message the first time you open a file that came from the internet. That is a standard safety prompt shown for many downloads. Review the details, and if you are comfortable continuing, choose the option to keep the file and open it.
+      </p>
+    </section>
+
+    <section class="section-card" style="background:#ffffff; border-radius:16px; box-shadow:0 6px 18px rgba(34,48,63,0.06); padding:30px 32px; margin-top:24px; border:1px solid #e6ecf5;">
+      <h2 style="font-size:24px; margin:0 0 14px 0; font-weight:700; color:#182534;">🚀 Your First Launch</h2>
+      <ol style="margin:0; padding-left:22px; font-size:16px; color:#44566b;">
+        <li style="margin-bottom:12px;"><strong>Open the application</strong> by double-clicking the file you saved. A window should appear on your screen.</li>
+        <li style="margin-bottom:12px;"><strong>Let it connect to your launcher.</strong> PCL-Harmony looks for Plain Craft Launcher 2 and prepares it to accept plugins. This happens in the background; you do not need to type anything.</li>
+        <li style="margin-bottom:12px;"><strong>Start your launcher.</strong> Open PCL2 as you normally would. The plugin support is now active for that session.</li>
+        <li style="margin-bottom:12px;"><strong>Add a plugin.</strong> Place a plugin file into the plugins folder that PCL-Harmony uses, then restart the launcher so it is picked up.</li>
+        <li style="margin-bottom:0;"><strong>Confirm it worked.</strong> If the plugin adds a new button, menu item or setting, you will see it inside the launcher. If nothing appears, close both programs and start them again in the same order.</li>
+      </ol>
+    </section>
+
+    <section class="section-card" style="background:#ffffff; border-radius:16px; box-shadow:0 6px 18px rgba(34,48,63,0.06); padding:30px 32px; margin-top:24px; border:1px solid #e6ecf5;">
+      <h2 style="font-size:24px; margin:0 0 14px 0; font-weight:700; color:#182534;">🛠️ If Something Does Not Work</h2>
+      <p style="margin:0 0 14px 0; font-size:16px; color:#44566b;">
+        Almost every problem with a tool like this has a simple cause. Work through these checks in order:
+      </p>
+      <ul style="margin:0; padding-left:22px; font-size:16px; color:#44566b;">
+        <li style="margin-bottom:10px;"><strong>The window will not open.</strong> Restart your computer and try again. If it still refuses, make sure your Windows installation is up to date, since that is what supplies the .NET Framework.</li>
+        <li style="margin-bottom:10px;"><strong>The launcher ignores your plugin.</strong> Check the file is in the correct plugins folder and that its name ends in the expected plugin extension. A file sitting on your Desktop will not be loaded.</li>
+        <li style="margin-bottom:10px;"><strong>Nothing happens at all.</strong> Close the launcher first, open PCL-Harmony, then open the launcher. The order matters.</li>
+        <li style="margin-bottom:10px;"><strong>Something broke after adding a plugin.</strong> Remove the newest plugin file and restart. A single incompatible plugin can stop others from loading.</li>
+        <li style="margin-bottom:0;"><strong>Windows blocks the file.</strong> Open the file's properties, look at the bottom of the General tab, and allow the file if you trust the source.</li>
+      </ul>
+    </section>
+
+    <section class="section-card" style="background:#ffffff; border-radius:16px; box-shadow:0 6px 18px rgba(34,48,63,0.06); padding:30px 32px; margin-top:24px; border:1px solid #e6ecf5;">
+      <h2 style="font-size:24px; margin:0 0 14px 0; font-weight:700; color:#182534;">🔒 Is It Safe?</h2>
+      <p style="margin:0 0 14px 0; font-size:16px; color:#44566b;">
+        PCL-Harmony works by adjusting how another program behaves while it is running. It does not replace your launcher, it does not touch your Minecraft worlds, and it does not modify your game files. When you close the programs, nothing is left patched.
+      </p>
+      <p style="margin:0; font-size:16px; color:#44566b;">
+        Because the entire project is published on GitHub, you can read the source, follow the updates, and see exactly what changed between versions. Only download plugins from people you trust — a plugin is code, and code from strangers should always be treated with care.
+      </p>
+    </section>
+
+    <section class="section-card" style="background:#ffffff; border-radius:16px; box-shadow:0 6px 18px rgba(34,48,63,0.06); padding:30px 32px; margin-top:24px; border:1px solid #e6ecf5;">
+      <h2 style="font-size:24px; margin:0 0 14px 0; font-weight:700; color:#182534;">❓ Common Questions</h2>
+      <p style="margin:0 0 6px 0; font-size:16px; color:#182534; font-weight:700;">Do I need to know how to code?</p>
+      <p style="margin:0 0 16px 0; font-size:16px; color:#44566b;">No. Using PCL-Harmony is a download-and-open process. Programming knowledge is only useful if you want to write your own plugins.</p>
+
+      <p style="margin:0 0 6px 0; font-size:16px; color:#182534; font-weight:700;">Will it slow down my launcher?</p>
+      <p style="margin:0 0 16px 0; font-size:16px; color:#44566b;">The loader itself is very light. Any noticeable slowdown would come from an individual plugin doing heavy work, not from PCL-Harmony.</p>
+
+      <p style="margin:0 0 6px 0; font-size:16px; color:#182534; font-weight:700;">Can I undo it?</p>
+      <p style="margin:0 0 16px 0; font-size:16px; color:#44566b;">Yes. Close the launcher, close PCL-Harmony, and remove the plugin files you added. Your launcher returns to its original behaviour.</p>
+
+      <p style="margin:0 0 6px 0; font-size:16px; color:#182534; font-weight:700;">Does it come with plugins included?</p>
+      <p style="margin:0 0 16px 0; font-size:16px; color:#44566b;">PCL-Harmony provides the loading ability. The plugins themselves are separate and are usually shared by the community.</p>
+
+      <p style="margin:0 0 6px 0; font-size:16px; color:#182534; font-weight:700;">Where do I get help?</p>
+      <p style="margin:0; font-size:16px; color:#44566b;">Use the Issues area of the project page to report a problem or ask a question. Include what you did, what you expected, and what actually happened.</p>
+    </section>
+
+    <section class="section-card" style="background:#ffffff; border-radius:16px; box-shadow:0 6px 18px rgba(34,48,63,0.06); padding:30px 32px; margin-top:24px; border:1px solid #e6ecf5;">
+      <h2 style="font-size:24px; margin:0 0 14px 0; font-weight:700; color:#182534;">📦 Ready To Start</h2>
+      <p style="margin:0 0 20px 0; font-size:16px; color:#44566b;">
+        Visit this link to download the application, save it somewhere you can find again, and open it before starting your launcher. That is the whole process.
+      </p>
+      <p style="margin:0;">
+        <a class="primary-btn" href="https://github.com/manavkushwaha10/PCL-Harmony" style="display:inline-block; background:linear-gradient(135deg, #ff7a59 0%, #7b5cff 100%); color:#ffffff; text-decoration:none; font-size:17px; font-weight:700; padding:15px 34px; border-radius:12px; box-shadow:0 8px 20px rgba(123,92,255,0.35);">
+          ⬇️ Download PCL-Harmony
+        </a>
+      </p>
+    </section>
+
+  </main>
+</div>
+
+</body>
 </html>
