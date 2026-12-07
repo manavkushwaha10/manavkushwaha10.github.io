@@ -1,3 +1,4 @@
 <script lang="ts">
-export { ChoiceChips as default } from '@palmui/vue-choice'
+import { ChoiceChips } from '@palmui/vue-choice'
+export default ChoiceChips
 </script>

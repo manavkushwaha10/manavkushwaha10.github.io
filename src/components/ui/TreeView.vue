@@ -1,3 +1,4 @@
 <script lang="ts">
-export { TreeView as default } from '@palmui/vue-navigation'
+import { TreeView } from '@palmui/vue-navigation'
+export default TreeView
 </script>

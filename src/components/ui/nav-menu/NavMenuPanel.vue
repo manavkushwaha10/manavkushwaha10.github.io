@@ -1,3 +1,4 @@
 <script lang="ts">
-export { NavMenuPanel as default } from '@palmui/vue-navigation'
+import { NavMenuPanel } from '@palmui/vue-navigation'
+export default NavMenuPanel
 </script>

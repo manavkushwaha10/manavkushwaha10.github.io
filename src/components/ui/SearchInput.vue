@@ -1,3 +1,4 @@
 <script lang="ts">
-export { SearchInput as default } from '@palmui/vue-forms'
+import { SearchInput } from '@palmui/vue-forms'
+export default SearchInput
 </script>

@@ -1,3 +1,4 @@
 <script lang="ts">
-export { Slider as default } from '@palmui/vue-slider'
+import { Slider } from '@palmui/vue-slider'
+export default Slider
 </script>

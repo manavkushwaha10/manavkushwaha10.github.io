@@ -1,3 +1,4 @@
 <script lang="ts">
-export { Accordion as default } from '@palmui/vue-disclosure'
+import { Accordion } from '@palmui/vue-disclosure'
+export default Accordion
 </script>

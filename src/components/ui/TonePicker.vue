@@ -1,3 +1,4 @@
 <script lang="ts">
-export { TonePicker as default } from '@palmui/vue-choice'
+import { TonePicker } from '@palmui/vue-choice'
+export default TonePicker
 </script>

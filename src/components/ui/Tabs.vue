@@ -1,3 +1,4 @@
 <script lang="ts">
-export { Tabs as default } from '@palmui/vue-navigation'
+import { Tabs } from '@palmui/vue-navigation'
+export default Tabs
 </script>

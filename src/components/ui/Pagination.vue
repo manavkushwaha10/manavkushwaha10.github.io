@@ -1,3 +1,4 @@
 <script lang="ts">
-export { Pagination as default } from '@palmui/vue-navigation'
+import { Pagination } from '@palmui/vue-navigation'
+export default Pagination
 </script>

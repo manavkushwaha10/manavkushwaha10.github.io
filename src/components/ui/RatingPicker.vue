@@ -1,3 +1,4 @@
 <script lang="ts">
-export { RatingPicker as default } from '@palmui/vue-choice'
+import { RatingPicker } from '@palmui/vue-choice'
+export default RatingPicker
 </script>

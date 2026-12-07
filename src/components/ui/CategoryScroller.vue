@@ -1,3 +1,4 @@
 <script lang="ts">
-export { CategoryScroller as default } from '@palmui/vue-choice'
+import { CategoryScroller } from '@palmui/vue-choice'
+export default CategoryScroller
 </script>

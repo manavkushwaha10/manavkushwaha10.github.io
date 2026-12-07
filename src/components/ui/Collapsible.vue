@@ -1,3 +1,4 @@
 <script lang="ts">
-export { Collapsible as default } from '@palmui/vue-disclosure'
+import { Collapsible } from '@palmui/vue-disclosure'
+export default Collapsible
 </script>
