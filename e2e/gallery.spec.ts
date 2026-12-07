@@ -179,14 +179,14 @@ test('form, select and popup playgrounds generate independent package imports', 
 test('navigation, disclosure, choice and slider playgrounds import public adapters', async ({ page }) => {
   for (const [id, family] of [
     ['tabs', 'navigation'], ['top-menu', 'navigation'], ['pagination', 'navigation'], ['tree-view', 'navigation'],
-    ['disclosure', 'disclosure'], ['choice-chips', 'choice'], ['category-scroller', 'choice'], ['rating-picker', 'choice'],
-    ['tone-picker', 'choice'], ['slider', 'slider'],
+    ['collapsible', 'disclosure'], ['accordion', 'disclosure'], ['choice-chips', 'choice'], ['category-scroller', 'choice'], ['rating-picker', 'choice'],
+    ['tone-picker', 'choice'], ['slider', 'slider'], ['search-input', 'forms'],
   ]) {
     await page.goto('/#' + id)
     await expect(page.locator('.sidebar-link[aria-current="location"]')).toHaveAttribute('href', '#' + id)
     await expect(page.locator('.preview-example > *').first()).toBeAttached()
     await page.getByRole('tab', { name: 'Код', exact: true }).click()
     await expect(page.locator('.playground-code')).toContainText('@palmui/vue-' + family)
-    await expect(page.locator('.playground-code')).toContainText('@palmui/' + family + '/styles.css')
+    if (family !== 'forms') await expect(page.locator('.playground-code')).toContainText('@palmui/' + family + '/styles.css')
   }
 })
