@@ -1,11 +1,13 @@
 # SearchInput
 
+Vue: `@palmui/vue-forms`. CSS: `@palmui/forms/styles.css` после токенов и базовых стилей.
+
 `SearchInput` использует нативное поле поиска и строковый `v-model`. Enter отправляет событие `search` с текущим запросом. Кнопка очистки и Escape в поле сбрасывают запрос и отправляют событие `clear`, когда включён `clearable`.
 
 ```vue
 <script setup lang="ts">
 import { computed, shallowRef } from 'vue'
-import { SearchInput } from '@/components/ui'
+import { SearchInput } from '@palmui/vue-forms'
 
 const query = shallowRef('')
 const components = ['Input', 'SearchInput', 'Select', 'Tabs']

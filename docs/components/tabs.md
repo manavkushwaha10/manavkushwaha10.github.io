@@ -1,5 +1,7 @@
 # Tabs
 
+Vue: `@palmui/vue-navigation`. CSS: `@palmui/navigation/styles.css` после токенов и базовых стилей.
+
 Четыре оформления с одним скользящим индикатором: `underline` — линия под вкладкой, `pill` — отдельная подложка, `segmented` — подложка внутри общего контейнера, `segmented-flush` — такой же контейнер без внутреннего зазора. Первые три формы соответствуют [референсу](https://wingo-ui.com/components/tabs?variant=pill); цвета, размеры и радиусы берутся из токенов Palm UI.
 
 Фоновые варианты учитывают `data-palm-radius`: `soft` — 9px, `sharp` — 4px, `smooth` — прежний Rounded (12px), `rounded` — полностью круглые края. Это работает и во вложенных контейнерах. Радиусы активной подложки согласованы с внешними углами контейнера.
@@ -7,7 +9,7 @@
 ```vue
 <script setup lang="ts">
 import { shallowRef } from 'vue'
-import { Tabs, type TabItem } from '@/components/ui'
+import { Tabs, type TabItem } from '@palmui/vue-navigation'
 
 const current = shallowRef('overview')
 const items: TabItem[] = [

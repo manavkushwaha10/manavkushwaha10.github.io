@@ -1,5 +1,7 @@
 # Collapsible и Accordion
 
+Vue: `@palmui/vue-disclosure`. CSS: `@palmui/disclosure/styles.css` после токенов и базовых стилей.
+
 `Collapsible` раскрывает один блок. `label` задаёт название кнопки. Слот `default` принимает содержимое, а `trigger` заменяет текст кнопки. Оба слота получают состояние `open`. Используйте `v-model:open` для управления извне или `default-open` для начального состояния.
 
 ```vue
@@ -13,7 +15,7 @@
 ```vue
 <script setup lang="ts">
 import { shallowRef } from 'vue'
-import { Accordion, type AccordionItem } from '@/components/ui'
+import { Accordion, type AccordionItem } from '@palmui/vue-disclosure'
 
 const sections = shallowRef<readonly string[]>(['general'])
 const items: AccordionItem[] = [

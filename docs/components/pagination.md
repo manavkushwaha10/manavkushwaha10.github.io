@@ -1,11 +1,13 @@
 # Pagination
 
+Vue: `@palmui/vue-navigation`. CSS: `@palmui/navigation/styles.css` после токенов и базовых стилей.
+
 Пагинация наследует тему и радиусы контейнера. В варианте `numbered` видны первая, последняя и соседние страницы. Пропущенные диапазоны обозначены многоточиями. В варианте `compact` и в узком контейнере остаются стрелки и счётчик.
 
 ```vue
 <script setup lang="ts">
 import { shallowRef } from 'vue'
-import { Pagination } from '@palmui/vue'
+import { Pagination } from '@palmui/vue-navigation'
 
 const page = shallowRef(3)
 </script>

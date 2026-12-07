@@ -1,11 +1,13 @@
 # CategoryScroller
 
+Vue: `@palmui/vue-choice`. CSS: `@palmui/choice/styles.css` после токенов и базовых стилей.
+
 Горизонтальный ряд категорий с одиночным выбором. Круглые кнопки появляются у краёв, когда в соответствующую сторону можно прокрутить дальше.
 
 ```vue
 <script setup lang="ts">
 import { shallowRef } from 'vue'
-import { CategoryScroller, type ChoiceChipValue } from '@/components/ui'
+import { CategoryScroller, type ChoiceChipValue } from '@palmui/vue-choice'
 
 const category = shallowRef<ChoiceChipValue | null>('all')
 const options = [

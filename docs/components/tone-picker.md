@@ -1,11 +1,13 @@
 # TonePicker
 
+Vue: `@palmui/vue-choice`. CSS: `@palmui/choice/styles.css` после токенов и базовых стилей.
+
 Семантическая палитра с управлением стрелками, Home и End. Состояние принадлежит `v-model`; `disabled` блокирует выбор, `readonly` сохраняет возможность фокусировки без изменения значения.
 
 ```vue
 <script setup lang="ts">
 import { shallowRef } from 'vue'
-import { TonePicker, type TonePickerOption, type TonePickerValue } from '@/components/ui'
+import { TonePicker, type TonePickerOption, type TonePickerValue } from '@palmui/vue-choice'
 
 const tone = shallowRef<TonePickerValue>('accent')
 const options: TonePickerOption[] = [

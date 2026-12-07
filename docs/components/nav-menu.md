@@ -1,12 +1,14 @@
 # NavMenu
 
+Vue: `@palmui/vue-navigation`. CSS: `@palmui/navigation/styles.css` после токенов и базовых стилей.
+
 Навигация сайта на Vue 3 с группами, мегаменю и мобильным раскрывающимся списком. Сочетает варианты [Wingo Nav Menu](https://wingo-ui.com/components/nav-menu) и типы пунктов [Rector](https://shelamkoff.github.io/editor/): заголовки, разделители, внешние ссылки, иконки, активные, недоступные и опасные действия. Это независимая реализация Palm UI на Composition API и TypeScript.
 
 ```vue
 <script setup lang="ts">
 import { shallowRef } from 'vue'
 import { IconBook } from '@tabler/icons-vue'
-import { NavMenu, type NavMenuItem } from '@/components/ui'
+import { NavMenu, type NavMenuItem } from '@palmui/vue-navigation'
 
 const active = shallowRef<string | null>(null)
 const items: NavMenuItem[] = [

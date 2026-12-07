@@ -1,11 +1,13 @@
 # RatingPicker
 
+Vue: `@palmui/vue-choice`. CSS: `@palmui/choice/styles.css` после токенов и базовых стилей.
+
 `RatingPicker` выбирает одну целую оценку. Вариант `compact` показывает шкалу 1–10, а `nps` показывает шкалу 0–10. Пустое значение представлено как `null`.
 
 ```vue
 <script setup lang="ts">
 import { shallowRef } from 'vue'
-import { RatingPicker } from '@/components/ui'
+import { RatingPicker } from '@palmui/vue-choice'
 
 const rating = shallowRef<number | null>(null)
 </script>

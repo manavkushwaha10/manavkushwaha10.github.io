@@ -854,7 +854,7 @@ const groups = computed(() => scopes
   const primitiveNames = new Set(['Checkbox', 'Radio', 'Switch', 'type CheckboxProps', 'type RadioProps', 'type SwitchProps', "Button","IconButton","Breadcrumb","BreadcrumbList","BreadcrumbItem","BreadcrumbLink","BreadcrumbPage","BreadcrumbSeparator","BreadcrumbEllipsis","type ButtonProps","type IconButtonProps","type ButtonVariant","type ButtonSize","type ButtonEffect","type IconButtonEffect","type ButtonSlotContext","type BreadcrumbProps","type BreadcrumbLinkProps","buttonEffects","iconButtonEffects","underlineButtonEffects","isUnderlineButtonEffect", 'Avatar', 'AvatarGroup', 'Badge', 'Progress', 'Spinner', 'type AvatarProps', 'type AvatarGroupProps', 'type AvatarGroupItem', 'type AvatarGroupLayout', 'type AvatarShape', 'type AvatarSize', 'type BadgeProps', 'type ProgressProps', 'type SpinnerProps', 'type ProgressVariant', 'type SpinnerVariant', 'type FeedbackSize', 'type FeedbackTone', 'type Tone'])
   const primitiveImports = [...imports].filter(name => primitiveNames.has(name))
   for (const name of primitiveImports) imports.delete(name)
-  const formsNames = new Set(["Field","Input","InputGroup","NumberInput","CurrencyInput","type NumberInputProps","type CurrencyInputProps","type InputGroupProps","type InputAdornmentContext"])
+  const formsNames = new Set(["Field","Input","InputGroup","NumberInput","CurrencyInput","SearchInput","type NumberInputProps","type CurrencyInputProps","type InputGroupProps","type InputAdornmentContext"])
   const formsImports = [...imports].filter(name => formsNames.has(name))
   for (const name of formsImports) imports.delete(name)
   const popoverNames = new Set(["Popover","DropdownMenu","Tooltip","vDropdownMenu","vTooltip","type PopoverProps","type PopoverControls","type DropdownMenuItem","type DropdownMenuGroup","type DropdownMenuControls","type TooltipOptions"])
@@ -863,7 +863,74 @@ const groups = computed(() => scopes
   const selectNames = new Set(["Select","SelectOption","SelectGroup","type SelectProps","type SelectModelValue","type ModelValue","type SelectValue","type SelectOptionItem","type SelectGroupDef","type CascadeOptionDef","type CascadeConfig","type AsyncOptionsFn","type AsyncSearchFn","type AsyncResult","type SyncSearchFn","type SelectLoadContext"])
   const selectImports = [...imports].filter(name => selectNames.has(name))
   for (const name of selectImports) imports.delete(name)
-  const script = `${vue.size ? `import { ${[...vue].join(', ')} } from 'vue'\n` : ''}${extraImports}${imports.size ? `import { ${[...imports].join(', ')} } from '@/components/ui'\n` : ''}${modalImports.length ? `import { ${modalImports.join(', ')} } from '@palmui/vue-modal'\n` : ''}${primitiveImports.length ? `import { ${primitiveImports.join(', ')} } from '@palmui/vue-primitives'\n` : ''}${formsImports.length ? `import { ${formsImports.join(', ')} } from '@palmui/vue-forms'\n` : ''}${popoverImports.length ? `import { ${popoverImports.join(', ')} } from '@palmui/vue-popover'\n` : ''}${selectImports.length ? `import { ${selectImports.join(', ')} } from '@palmui/vue-select'\n` : ''}${declarations.length ? `\n${declarations.join('\n')}\n` : ''}`
+  const componentPackages = {
+    "navigation": [
+      "Tabs",
+      "NavMenu",
+      "NavMenuPanel",
+      "Pagination",
+      "TreeView",
+      "type TabItem",
+      "type TabsProps",
+      "type TabsVariant",
+      "type NavMenuItem",
+      "type NavMenuProps",
+      "type NavMenuLink",
+      "type NavMenuEntry",
+      "type NavMenuGroup",
+      "type NavMenuIndicator",
+      "type NavMenuListStyle",
+      "type NavMenuPanel",
+      "type PaginationProps",
+      "type PaginationLabels",
+      "type PaginationVariant",
+      "type TreeNode",
+      "type TreeViewProps",
+      "type TreeViewLabels",
+      "type TreeSelectionMode"
+    ],
+    "disclosure": [
+      "Collapsible",
+      "Accordion",
+      "type AccordionItem",
+      "type AccordionProps",
+      "type AccordionVariant",
+      "type DisclosureHeadingLevel",
+      "type DisclosureIndicator"
+    ],
+    "choice": [
+      "ChoiceChips",
+      "RatingPicker",
+      "TonePicker",
+      "CategoryScroller",
+      "DEFAULT_TONE_OPTIONS",
+      "type ChoiceChipOption",
+      "type ChoiceChipValue",
+      "type ChoiceChipsValue",
+      "type ChoiceChipsMode",
+      "type ChoiceChipsVariant",
+      "type ChoiceChipsProps",
+      "type TonePickerProps",
+      "type TonePickerOption",
+      "type TonePickerValue",
+      "type CategoryScrollerProps"
+    ],
+    "slider": [
+      "Slider",
+      "type SliderProps",
+      "type SliderValue",
+      "type SliderMark",
+      "type SliderOrientation"
+    ]
+  }
+  const componentImports: string[] = []
+  for (const [family, names] of Object.entries(componentPackages)) {
+    const group = [...imports].filter(name => names.includes(name))
+    if (!group.length) continue
+    for (const name of group) imports.delete(name)
+    componentImports.push(`import { ${group.join(', ')} } from '@palmui/vue-${family}'\nimport '@palmui/${family}/styles.css'\n`)
+  }
+  const script = `${vue.size ? `import { ${[...vue].join(', ')} } from 'vue'\n` : ''}${extraImports}${imports.size ? `import { ${[...imports].join(', ')} } from '@/components/ui'\n` : ''}${modalImports.length ? `import { ${modalImports.join(', ')} } from '@palmui/vue-modal'\n` : ''}${primitiveImports.length ? `import { ${primitiveImports.join(', ')} } from '@palmui/vue-primitives'\n` : ''}${formsImports.length ? `import { ${formsImports.join(', ')} } from '@palmui/vue-forms'\n` : ''}${popoverImports.length ? `import { ${popoverImports.join(', ')} } from '@palmui/vue-popover'\n` : ''}${selectImports.length ? `import { ${selectImports.join(', ')} } from '@palmui/vue-select'\n` : ''}${componentImports.join('')}${declarations.length ? `\n${declarations.join('\n')}\n` : ''}`
   const style = extraStyles ? `\n\n<style>\n${extraStyles}\n</style>` : ''
   return `<script setup lang="ts">\n${script}</script>\n\n<template>\n${template.split('\n').map(line => `  ${line}`).join('\n')}\n</template>${style}`
 }

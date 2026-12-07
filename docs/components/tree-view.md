@@ -1,11 +1,13 @@
 # TreeView
 
+Vue: `@palmui/vue-navigation`. CSS: `@palmui/navigation/styles.css` после токенов и базовых стилей.
+
 `TreeView` отображает иерархию. Узлы задаются массивом `TreeNode[]` и имеют уникальный `id`, подпись `label` и опциональные `children`, `description`, `icon` и `disabled`.
 
 ```vue
 <script setup lang="ts">
 import { shallowRef } from 'vue'
-import { TreeView, type TreeNode } from '@/components/ui'
+import { TreeView, type TreeNode } from '@palmui/vue-navigation'
 
 const items: TreeNode[] = [
   { id: 'docs', label: 'Документация', children: [

@@ -1,11 +1,13 @@
 # Slider
 
+Vue: `@palmui/vue-slider`. CSS: `@palmui/slider/styles.css` после токенов и базовых стилей.
+
 `Slider` принимает число или массив значений. Для одиночного горизонтального ползунка по умолчанию используется упругий вариант `elastic`. Вариант `track` добавляет обычную шкалу, диапазоны, метки и подсказки значений. Он включается автоматически для массива или вертикальной ориентации.
 
 ```vue
 <script setup lang="ts">
 import { shallowRef } from 'vue'
-import { Slider } from '@/components/ui'
+import { Slider } from '@palmui/vue-slider'
 
 const price = shallowRef<readonly number[]>([200, 800])
 </script>

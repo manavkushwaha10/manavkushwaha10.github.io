@@ -1,12 +1,14 @@
 # ChoiceChips
 
+Vue: `@palmui/vue-choice`. CSS: `@palmui/choice/styles.css` после токенов и базовых стилей.
+
 `ChoiceChips` показывает группу переключаемых фильтров. В режиме `multiple` каждый чип переключается независимо, а `v-model` хранит массив значений. В режиме `single` можно выбрать один чип, и модель хранит его значение или `null`.
 
 ```vue
 <script setup lang="ts">
 import { shallowRef } from 'vue'
 import { IconCheck, IconSparkles } from '@tabler/icons-vue'
-import { ChoiceChips, type ChoiceChipsValue } from '@/components/ui'
+import { ChoiceChips, type ChoiceChipsValue } from '@palmui/vue-choice'
 
 const filters = shallowRef<ChoiceChipsValue>(['glide'])
 const options = [
