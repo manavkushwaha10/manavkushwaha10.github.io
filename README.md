@@ -38,3 +38,5 @@ Forms, popup and select styles now come from the independent public packages. Fi
 Navigation, disclosure, choice and slider now use their independent packages and corresponding Vue adapters. SearchInput is supplied by `@palmui/vue-forms`. Gallery-local entry points remain import-only bridges, and the extracted styles are loaded directly from the independent packages.
 
 The playgrounds for Tabs, Pagination, TreeView, NavMenu, Accordion, Collapsible, ChoiceChips, CategoryScroller, RatingPicker, TonePicker and Slider now have a Vanilla JS renderer. Its code tab emits native imports and the actual demo markup. Unsupported Vue-only controls are hidden; changing inspector settings remounts the native example. Native TreeView is static and native NavMenu demonstrates individual disclosure popovers, not the mobile Drawer.
+
+Select, DropdownMenu, Popover and Tooltip now also have an independent Vanilla JS playground and generated examples. Unsupported Vue-only controls are hidden for that renderer. Select uses the same sample datasets and cancellable pagination. The native examples maintain their own DOM state between inspector edits.

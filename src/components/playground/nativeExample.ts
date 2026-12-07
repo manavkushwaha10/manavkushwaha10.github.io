@@ -1,3 +1,7 @@
+import { mountSelect, type NativeSelectOptions, type NativeSelectOption, type AsyncOptionsFn } from '@palmui/select'
+import { mountDropdownMenu, mountPopover, mountTooltip, type MenuOptions, type Alignment, type Placement, type TooltipOptions } from '@palmui/popover'
+import { selectExample } from './selectExample'
+import { dropdownExampleGroups } from './dropdownExample'
 import { mountTabs, mountPagination, mountTreeView, mountNavMenu, type TreeSelectionMode } from '@palmui/navigation'
 import { mountCollapsible, mountAccordion } from '@palmui/disclosure'
 import { mountChoiceChips, mountRadioChoices, mountRatingPicker, mountCategoryScroller, ratingOptions } from '@palmui/choice'
@@ -54,6 +58,84 @@ export function nativeExample(id: string, values: PlaygroundValues, t: (s:string
   const num = (key: string, fallback: number) => typeof values[key] === 'number' && Number.isFinite(values[key]) ? Number(values[key]) : fallback
   const label = escape(str('label'))
   const disabled = flag('disabled'), readonly = flag('readonly')
+  if (id === 'select') {
+    const data=selectExample(t),scenario=str('scenario','single')
+    const options: NativeSelectOptions = {
+      label:str('label'),placeholder:str('placeholder'),multiple:scenario==='multiple',variant:values.variant==='alternative'?'alternative':'default',
+      appearance: (['subtle','filled','transparent','transparent-strong','borderless','borderless-raised'] as const).find(v=>v===values.appearance)??'filled',
+      size: (['sm','md','lg'] as const).find(v=>v===values.size)??'md',
+      disabled,error:flag('error'),required:flag('required'),searchable:flag('searchable'),clearable:flag('clearable'),
+      showSelectAll:flag('showSelectAll'),toggleSelect:flag('toggleSelect'),nullable:flag('nullable'),virtual:flag('virtual'),
+      modelValue: Array.isArray(values.value)?[...values.value]:typeof values.value==='number'||typeof values.value==='string'&&values.value!==''?values.value:null,
+      labels:{search:t('Поиск...'),empty:t('Нет опций'),back:t('Назад'),selectCurrent:t('Выбрать'),clear:t('Очистить выбор'),
+        selectAll:t('Выбрать все'),deselectAll:t('Снять выбор'),loading:t('Загрузка...'),error:t('Не удалось загрузить варианты.'),
+        retry:t('Повторить загрузку'),more:t('Загрузить ещё'),required:t('Выберите значение.')},
+      ...(scenario==='cascade'?{cascadeOptions:data.cascade,selectAnyLevel:true}:scenario==='async'?{}:{
+        options:scenario==='groups'?data.groups.flatMap(group=>group.options.map(option=>({...option,group:group.label}))):data.options,
+      }),
+    }
+    // Query parameters are textual; remote demo IDs are numeric in both renderers.
+    if(scenario==='async'&&typeof options.modelValue==='string'&&/^\d+$/.test(options.modelValue))options.modelValue=Number(options.modelValue)
+    const markup='<div data-demo="select" class="input-preview"></div>'
+    let fail=flag('failNext')
+    const page=(offset:number):AsyncOptionsFn<NativeSelectOption>=>async context=>{
+      await new Promise<void>((resolve,reject)=>{
+        if(context?.signal.aborted){reject(new DOMException('Aborted','AbortError'));return}
+        const abort=()=>{clearTimeout(timer);reject(new DOMException('Aborted','AbortError'))}
+        const timer=setTimeout(()=>{context?.signal.removeEventListener('abort',abort);resolve()},250)
+        context?.signal.addEventListener('abort',abort,{once:true})
+      })
+      if(fail){fail=false;throw new Error(t('Пример ошибки загрузки'))}
+      return {data:Array.from({length:20},(_,index)=>({label:t('Участник')+' '+(offset+index+1),value:offset+index+1})),next:offset<120?page(offset+20):null}
+    }
+    const loaderSource=scenario==='async'?[
+      'let failNext = '+json(flag('failNext')),
+      'const page = offset => async ({signal} = {}) => {',
+      '  await new Promise((resolve, reject) => {',
+      "    if (signal?.aborted) { reject(new DOMException('Aborted', 'AbortError')); return }",
+      "    const abort = () => { clearTimeout(timer); reject(new DOMException('Aborted', 'AbortError')) }",
+      "    const timer = setTimeout(() => { signal?.removeEventListener('abort', abort); resolve() }, 250)",
+      "    signal?.addEventListener('abort', abort, { once: true })",
+      '  })',
+      "  if (failNext) { failNext = false; throw new Error("+json(t('Пример ошибки загрузки'))+") }",
+      '  return { data: Array.from({length:20}, (_,i) => ({label: '+json(t('Участник'))+" + ' ' + (offset+i+1), value:offset+i+1})), next:offset<120?page(offset+20):null }",
+      '}',
+    ].join('\n')+'\n':''
+    const setup=loaderSource+"const binding = mountSelect(el('select'), { ..."+json(options)+(scenario==='async'?', load:page(0)':'')+" })\n// binding.destroy() when unmounting"
+    return example('select',['mountSelect'],markup,setup,(_,el)=>mountSelect(el('select'),{...options,...(scenario==='async'?{load:page(0)}:{})}).destroy)
+  }
+  if(id==='dropdown-menu'){
+    const groups=dropdownExampleGroups.map(group=>({id:group.id,label:'label' in group?t(group.label):undefined,items:group.items.map(item=>({...item,label:t(item.label)}))}))
+    const config:MenuOptions={groups,label:str('label')||t('Действия'),disabled,align:values.align==='end'||values.align==='center'?values.align:'start',activation:values.activation==='context'?'context':'click'}
+    const markup='<button data-demo="trigger" class="palm-ui-button palm-ui-button--secondary" type="button"'+attr('disabled',disabled)+'>'+escape(config.label)+' <span aria-hidden="true">⌄</span></button><div data-demo="menu"></div><output data-demo="selected" class="popover-preview__summary" aria-live="polite"></output>'
+    return example('popover',['mountDropdownMenu'],markup,"const menu = mountDropdownMenu(el('menu'), { ..."+json(config)+", onSelect: item => { el('selected').textContent = item.label } })\nmenu.bindTrigger(el('trigger'))\n// menu.destroy() when unmounting",(_,el)=>{
+      const menu=mountDropdownMenu(el('menu'),{...config,onSelect:item=>{el('selected').textContent=item.label}})
+      try{menu.bindTrigger(el('trigger'))}catch(error){menu.destroy();throw error}
+      return menu.destroy
+    })
+  }
+  if(id==='popover'){
+    const placement:Placement=values.side==='top'||values.side==='left'||values.side==='right'?values.side:'bottom'
+    const align:Alignment=values.align==='start'||values.align==='end'?values.align:'center'
+    const title=str('title'),description=str('description'),name=str('label')||t('Настроить вид')
+    const switchMarkup=(key:string,name:string,checked=false)=>'<label class="palm-ui-switch"><input data-demo="'+key+'" class="palm-ui-switch__input" role="switch" type="checkbox"'+attr('checked',checked)+'><span class="palm-ui-switch__label">'+escape(name)+'</span></label>'
+    const markup='<div class="popover-preview"><div data-demo="root" class="palm-ui-popover"><button data-demo="trigger" type="button" class="palm-ui-button palm-ui-button--secondary"'+attr('disabled',disabled)+'>'+escape(name)+' <span class="palm-ui-popover__chevron" aria-hidden="true">⌄</span></button><div data-demo="panel" class="palm-ui-popover__panel" aria-label="'+escape(title||name)+'" hidden><div data-demo="content" class="palm-ui-popover__content"><header class="palm-ui-popover__header"><div class="palm-ui-popover__heading"><strong class="palm-ui-popover__title">'+escape(title)+'</strong><span class="palm-ui-popover__description">'+escape(description)+'</span></div>'+(flag('showClose')?'<button class="palm-ui-button palm-ui-button--icon palm-ui-popover__close" type="button" data-popover-close aria-label="'+escape(t('Закрыть панель'))+'">×</button>':'')+'</header><div class="popover-preview__options">'+switchMarkup('compact',t('Компактные строки'))+switchMarkup('separators',t('Разделители строк'),true)+'</div><footer class="palm-ui-popover__footer"><button class="palm-ui-button palm-ui-button--primary palm-ui-button--sm" type="button" data-popover-close>'+escape(t('Готово'))+'</button></footer></div></div></div><output data-demo="summary" class="popover-preview__summary" aria-live="polite"></output></div>'
+    const config={placement,align,disabled,closeOnOutside:flag('closeOnOutside')}
+    const labels=[t('Компактная плотность'),t('Обычная плотность'),t('С разделителями'),t('Без разделителей')]
+    return example('popover',['mountPopover'],markup,"const binding = mountPopover({root:el('root'), trigger:el('trigger'), panel:el('panel'), content:el('content'), ..."+json(config)+"})\nconst labels = "+json(labels)+"\nconst summarize = () => { el('summary').textContent = labels[el('compact').checked ? 0 : 1] + ' · ' + labels[el('separators').checked ? 2 : 3] }\nfor (const key of ['compact','separators']) el(key).addEventListener('change', summarize)\nsummarize()\n// Remove the change listeners and call binding.destroy() on unmount",(_,el)=>{
+      const binding=mountPopover({root:el('root'),trigger:el('trigger'),panel:el('panel'),content:el('content'),...config})
+      const compact=el<HTMLInputElement>('compact'),separators=el<HTMLInputElement>('separators')
+      const summarize=()=>{el('summary').textContent=labels[compact.checked?0:1]+' · '+labels[separators.checked?2:3]}
+      compact.addEventListener('change',summarize);separators.addEventListener('change',summarize);summarize()
+      return ()=>{compact.removeEventListener('change',summarize);separators.removeEventListener('change',summarize);binding.destroy()}
+    })
+  }
+  if(id==='tooltip'){
+    const placement:Placement=values.placement==='left'||values.placement==='right'||values.placement==='bottom'?values.placement:'top'
+    const options:TooltipOptions={text:str('text'),placement,openDelay:num('openDelay',0),closeDelay:num('closeDelay',0),disabled}
+    const markup='<button data-demo="trigger" class="palm-ui-button palm-ui-button--secondary" type="button">'+escape(t('Показать подсказку'))+'</button>'
+    return example('popover',['mountTooltip'],markup,"const binding = mountTooltip(el('trigger'), "+json(options)+")\n// binding.dispose() when unmounting",(_,el)=>mountTooltip(el('trigger'),options).dispose)
+  }
   if (id === 'collapsible') {
     const markup = section('section',str('label'),`<label class="palm-ui-field"><span class="palm-ui-field__label">${escape(t('Название проекта'))}</span><input class="palm-ui-input" value="Palm UI"></label>`,disabled,flag('animate'),'chevron')
     const options={open:flag('open')}

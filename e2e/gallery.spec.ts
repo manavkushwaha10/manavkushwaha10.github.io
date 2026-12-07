@@ -230,3 +230,39 @@ test('native disclosure and choice playgrounds respond to keyboard and pointer',
   await expect(spring).toHaveAttribute('aria-pressed','false')
   await spring.click();await expect(spring).toHaveAttribute('aria-pressed','true')
 })
+
+test('native select and popup playgrounds use independent DOM packages',async({page})=>{
+  for(const [id,family,api] of [
+    ['select','select','mountSelect'],['dropdown-menu','popover','mountDropdownMenu'],['popover','popover','mountPopover'],['tooltip','popover','mountTooltip'],
+  ]){
+    await page.goto('/?renderer=vanilla#'+id)
+    const preview=page.locator('.preview-example [data-renderer="vanilla"]')
+    await expect(preview.locator('button').first()).toBeVisible()
+    await page.getByRole('tab',{name:'Код',exact:true}).click()
+    await expect(page.locator('.playground-code')).toContainText('@palmui/'+family)
+    await expect(page.locator('.playground-code')).toContainText(api)
+    await expect(page.locator('.playground-code')).not.toContainText('@palmui/vue-')
+  }
+})
+test('native select, dropdown and popover are operable in the production gallery',async({page})=>{
+  await page.goto('/?renderer=vanilla#select')
+  const preview=page.locator('.preview-example [data-renderer="vanilla"]')
+  const select=preview.getByRole('combobox',{name:'Выберите раздел',exact:true})
+  await select.click();await preview.getByRole('option',{name:'Дизайн',exact:true}).click()
+  await expect(select).toContainText('Дизайн')
+  await page.goto('/?renderer=vanilla#dropdown-menu')
+  const trigger=preview.getByRole('button',{name:'Действия',exact:false})
+  await trigger.click();await preview.getByRole('menuitem',{name:'Переименовать'}).click()
+  await expect(preview.locator('output')).toHaveText('Переименовать')
+  await expect(trigger).toBeFocused()
+  await page.goto('/?renderer=vanilla#popover')
+  await preview.getByRole('button',{name:'Настроить вид',exact:false}).click()
+  await expect(preview.getByRole('dialog')).toBeVisible()
+  await preview.getByRole('switch',{name:'Компактные строки'}).click()
+  await expect(preview.locator('output')).toContainText('Компактная плотность')
+  await page.keyboard.press('Escape');await expect(preview.getByRole('dialog')).toBeHidden()
+  await page.goto('/?renderer=vanilla&openDelay=0#tooltip')
+  await preview.getByRole('button',{name:'Показать подсказку'}).focus()
+  await expect(page.getByRole('tooltip')).toBeVisible()
+  await page.keyboard.press('Escape');await expect(page.getByRole('tooltip')).toBeHidden()
+})
