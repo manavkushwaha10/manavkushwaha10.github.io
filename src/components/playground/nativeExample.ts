@@ -16,7 +16,6 @@ type Mount = (root: HTMLElement, el: Lookup) => Cleanup
 const escape = (value: unknown) => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]!))
 const json = (value: unknown) => JSON.stringify(value)
 const attr = (name: string, value: boolean) => value ? ' ' + name : ''
-const elSource = (key: string) => 'el(' + json(key) + ')'
 function example(family: string, imports: string[], markup: string, setup: string, mount: Mount) {
   const source = [
     "import '@palmui/tokens/palm.css'",
@@ -145,7 +144,7 @@ export function nativeExample(id: string, values: PlaygroundValues, t: (s:string
   }
   if (id === 'top-menu') {
     const items=navMenuExample(str('layout'),str('listStyle'),{},t)
-    // The demonstration uses real links but does not leave the current playground on selection.
+    // The demonstration uses action buttons to stay inside the current playground.
     const link=(item:{value:string;label:string;description?:string;disabled?:boolean})=>`<button type="button" class="palm-ui-nav-entry" data-nav-value="${escape(item.value)}"${attr('disabled',!!item.disabled)}><span class="palm-ui-nav-entry__copy"><span class="palm-ui-nav-entry__title">${escape(item.label)}</span>${item.description?`<span class="palm-ui-nav-entry__description">${escape(item.description)}</span>`:''}</span></button>`
     const markup=`<nav data-demo="nav" class="palm-ui-nav-menu palm-ui-nav-menu--${escape(str('size','md'))}" aria-label="${label}" data-align="${escape(str('align','start'))}" data-indicator="underline-reveal"><div class="palm-ui-nav-menu__bar"><span class="palm-ui-nav-menu__brand">${escape(str('brand'))}</span><ul class="palm-ui-nav-menu__list">${items.map((item,i)=>`<li><button data-demo="trigger-${i}" id="native-nav-trigger-${i}" type="button" class="palm-ui-nav-menu__trigger">${escape(item.label)}${item.panel?' ⌄':''}</button>${item.panel?`<div data-demo="panel-${i}" id="native-nav-panel-${i}" class="palm-ui-nav-popover"><div data-demo="content-${i}" class="palm-ui-nav-content"><div class="palm-ui-nav-panel" data-layout="${escape(item.panel.layout??'list')}"><div class="palm-ui-nav-panel__groups">${item.panel.groups.map(group=>`<section class="palm-ui-nav-group"><header><h3>${escape(group.label)}</h3></header><ul class="palm-ui-nav-list" data-style="${escape(group.listStyle??'plain')}">${group.items.flatMap(entry=>entry.kind==='heading'||entry.kind==='separator'?[]:[`<li>${link(entry)}</li>`]).join('')}</ul></section>`).join('')}</div>${item.panel.featured?`<aside>${link(item.panel.featured)}</aside>`:''}</div></div></div>`:''}</li>`).join('')}</ul>${flag('showActions')?`<div class="palm-ui-nav-menu__actions"><button type="button" class="palm-ui-button palm-ui-button--primary">${escape(str('action'))}</button></div>`:''}</div></nav>`
     const keys=items.map((o,i)=>({value:o.value,index:i,panel:!!o.panel})),options={delayDuration:num('delayDuration',150),skipDelayDuration:num('skipDelayDuration',300)}
